@@ -78,7 +78,11 @@ export async function signIn(
       return { success: false, error: "Invalid credentials" };
     }
 
-    // Verify password
+    // Verify password (Google-only accounts won't have one)
+    if (!user.password) {
+      return { success: false, error: "Invalid credentials" };
+    }
+
     const isValidPassword = await bcrypt.compare(password, user.password);
 
     if (!isValidPassword) {
